@@ -1,0 +1,23 @@
+// Holt declarative project manifest (`example-rex`, standalone example)
+{
+  "name": "example-rex",
+  "id": "dev.verx.example.rex",
+  "title": "Rex",
+  "version": "0.1.0",
+  "entry": "main.mbt",
+  "output": "example-rex-main",
+  "platforms": [
+    "macos"
+  ],
+  "window": [
+    960,
+    640
+  ],
+  "chrome": {
+    "chromeCaps": [
+      "glass"
+    ],
+    "titlebarStyle": "hidden",
+    "transparent": true
+  }
+}

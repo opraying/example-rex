@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/example-rex"
+
+import {
+  "opraying/caps/Terminal",
+  "opraying/holt/Focus",
+  "opraying/ui/Ui",
+}
+
+// Values
+pub fn app() -> @Ui.ViewNode[Unit, @Ui.NoEnv]
+
+pub fn initial_rex_port_model() -> RexPortModel
+
+pub fn rex_port_comp() -> @Ui.UiComp[Unit, RexPortModel, RexPortMsg, @Ui.NoEnv]
+
+pub fn update_rex_port(@Ui.UpdateCtx[Unit, RexPortModel, RexPortMsg, @Ui.NoEnv], RexPortMsg) -> @Ui.UpdateStep[RexPortModel, RexPortMsg, @Ui.NoEnv]
+
+pub fn view_rex_port(RexPortModel) -> @Ui.ViewNode[RexPortMsg, @Ui.NoEnv]
+
+// Errors
+
+// Types and methods
+pub(all) struct RexPortModel {
+  mux : @Terminal.MuxState
+  sessions : Map[Int32, @Terminal.PtySession]
+  focus : @Focus.FocusController
+  host_name : String
+  chrome_visible : Bool
+  cmd_draft : String
+  viewport_w : Double
+  viewport_h : Double
+  rev : Int32
+}
+
+pub(all) enum RexPortMsg {
+  NewTab
+  SelectTab(Int32)
+  CloseTab(Int32)
+  SplitH
+  SplitV
+  ClosePane
+  FocusNextPane
+  ToggleZoom
+  ToggleChrome
+  NudgeRatio(Double)
+  SetCmdDraft(String)
+  ExecCmd(String)
+}
+
+// Type aliases
+
+// Traits
