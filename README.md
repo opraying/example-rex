@@ -22,8 +22,8 @@ App builds (native shells, Hermes bundles, web) go through the `verx` toolchain
 manifest `holt.jsonc` in this repo:
 
 ```bash
-../holt/toolchain/scripts/verx build . --platform macos
-../holt/toolchain/scripts/verx build . --platform web
+../../boom/holt/toolchain/scripts/verx build . --platform macos
+../../boom/holt/toolchain/scripts/verx build . --platform web
 ```
 
 (Or any installed `verx` binary: `verx build . --platform macos`.)
