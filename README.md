@@ -11,7 +11,9 @@ MoonBit Rex terminal clone: terminal capability, focus handling and native+js UI
 
 ```bash
 # MoonBit (standalone, registry-pinned deps in moon.mod)
-export MOON_HOME="${MOON_HOME:-/Users/kee/Workspace/mbt-platforms/local-registry/moon-home}"
+# Set MOON_HOME to your local registry, e.g. <path-to-local-registry>/moon-home
+: "${MOON_HOME:?set MOON_HOME to <path-to-local-registry>/moon-home}"
+export MOON_HOME
 moon check --deny-warn --target native
 moon build --target native --release
 ```
@@ -22,8 +24,8 @@ App builds (native shells, Hermes bundles, web) go through the `verx` toolchain
 manifest `holt.jsonc` in this repo:
 
 ```bash
-../../boom/holt/toolchain/scripts/verx build . --platform macos
-../../boom/holt/toolchain/scripts/verx build . --platform web
+"${HOLT_ROOT:?set HOLT_ROOT to <path-to-holt>}/toolchain/scripts/verx" build . --platform macos
+"${HOLT_ROOT:?set HOLT_ROOT to <path-to-holt>}/toolchain/scripts/verx" build . --platform web
 ```
 
 (Or any installed `verx` binary: `verx build . --platform macos`.)
